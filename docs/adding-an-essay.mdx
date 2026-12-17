@@ -8,7 +8,7 @@ Three things make discovery automatic:
 
 1. **Homepage list** — [`app/lib/content.ts`](../app/lib/content.ts) uses `import.meta.glob` over `app/content/{essays,poems,satire}/*.mdx`. [`app/routes/_index.tsx`](../app/routes/_index.tsx) calls `contentByKind("essay")` / `"poem"` / `"satire"` and renders them.
 2. **Slug route** — [`app/routes/$slug.tsx`](../app/routes/$slug.tsx) looks up the MDX module by frontmatter `slug:` via `contentBySlug.get(slug)`.
-3. **Prerender** — [`react-router.config.ts`](../react-router.config.ts) reads each content folder with `readdirSync` and adds `/<slug>` to the prerender list, so the new page gets a static `.html` at build time.
+3. **Prerender** — [`react-router.config.ts`](../react-router.config.ts) reads each content file's frontmatter `slug:` and adds `/<slug>` to the prerender list, so the new page gets a static `.html` at build time.
 
 Nothing wired by hand. The only manual touch points are per-essay theming (CSS file + 2 lines in `$slug.tsx`).
 
@@ -24,7 +24,7 @@ Pick the right folder by **kind**:
 - Poem → `app/content/poems/<slug>.mdx`
 - Satire → `app/content/satire/<slug>.mdx`
 
-The filename `<slug>` becomes the URL: `/<slug>` (e.g. `app/content/essays/myEssay.mdx` → `/myEssay`). Use camelCase to match the existing convention (`goldenBough`, `formativeStranger`).
+The frontmatter `slug:` becomes the URL: `/<slug>` (e.g. `slug: myEssay` → `/myEssay`). Use camelCase to match the existing convention (`goldenBough`, `formativeStranger`).
 
 Paste this template and fill in:
 
@@ -48,9 +48,8 @@ Second paragraph.
 Third paragraph.
 ````
 
-**Three values must agree:**
+**These values must agree:**
 
-- the filename (`myEssay.mdx`)
 - the `slug:` frontmatter value (`myEssay`)
 - the `kind:` frontmatter value, which must match the folder it lives in (`essay` for files under `essays/`, `poem` for `poems/`, `satire` for `satire/`)
 
